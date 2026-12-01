@@ -154,6 +154,69 @@ const ten = byId(Score.scoreLeague(manyTrials, manyEntries, "Triple S"));
 assert.strictEqual(ten.ada.count, 10);
 assert.strictEqual(ten.ada.pts, 10 * 10 + 3 * 9 + 10); // places, nine season-best bonuses, attendance
 
+// Run with / without the boat is a mark only. Same times, same points, same order.
+const plainRun = [
+  fin("p12", "slow", "long", ["ada"], 2000),
+  fin("p12", "fast", "long", ["bea"], 1900)
+];
+const flaggedRun = [
+  fin("p12", "slow", "long", ["ada"], 2000, { runBoat: "without", runnerId: "ada" }),
+  fin("p12", "fast", "long", ["bea"], 1900, { runBoat: "with" })
+];
+assert.strictEqual(
+  sig(Score.scoreLeague([poster], flaggedRun, "Triple S")),
+  sig(Score.scoreLeague([poster], plainRun, "Triple S"))
+);
+const flaggedRows = byId(Score.scoreLeague([poster], flaggedRun, "Triple S"));
+assert.strictEqual(flaggedRows.ada.without, 1);
+assert.strictEqual(flaggedRows.bea.without, 0);
+assert.strictEqual(flaggedRows.ada.pts, 9);
+assert.strictEqual(flaggedRows.bea.pts, 10);
+
+// A crew marked "no boat" gives the count to every member, and still scores as one boat.
+const crewFlag = [fin("p12", "c1", "short", ["dee", "eli"], 1500, { boat: "K2", runBoat: "without", runnerId: "eli" })];
+const crewRows = byId(Score.scoreLeague([poster], crewFlag, "Triple S"));
+assert.strictEqual(crewRows.dee.pts, 10);
+assert.strictEqual(crewRows.dee.without, 1);
+assert.strictEqual(crewRows.eli.without, 1);
+
+// 4 laps and an unknown distance stay out of the league, even with a faster time.
+const aside = [
+  fin("p12", "lap", "laps4", ["cio"], 1000, { outing: "laps4", noSpeed: true }),
+  fin("p12", "unk", "unknown", ["dee"], 1100, { outing: "unknown", distanceLabel: "?10 km", noSpeed: true, runExit: 1395 }),
+  fin("p12", "real", "long", ["ada"], 2000, { runBoat: "without", runnerId: "ada" })
+];
+const asideRows = Score.scoreLeague([poster], aside, "Triple S");
+assert.deepStrictEqual(asideRows.map((r) => r.id), ["ada"]);
+assert.strictEqual(asideRows[0].pts, 10);
+assert.strictEqual(asideRows[0].without, 1);
+// An older-shaped 4-lap boat (course token only, no outing field) is also left out.
+const legacyAside = [fin("p12", "old", "laps4", ["cio"], 900), fin("p12", "real", "long", ["ada"], 2000)];
+assert.deepStrictEqual(Score.scoreLeague([poster], legacyAside, "Triple S").map((r) => r.id), ["ada"]);
+
+assert.strictEqual(Score.outingOf(aside[0]), "laps4");
+assert.strictEqual(Score.outingOf(aside[1]), "unknown");
+assert.strictEqual(Score.outingOf(plainRun[0]), "");
+assert.strictEqual(Score.lapTarget(poster, "long", aside[0]), 4);
+assert.strictEqual(Score.lapTarget(poster, "short", aside[1]), 1);
+assert.strictEqual(Score.lapTarget(poster, "long"), poster.lapsLong);
+assert.strictEqual(Score.lapTarget(poster, "short"), poster.lapsShort);
+assert.strictEqual(Score.runMode({}), "with");
+assert.strictEqual(Score.runMode({ runBoat: "with" }), "with");
+assert.strictEqual(Score.runMode({ runBoat: "without" }), "without");
+assert.strictEqual(Score.runLabel(flaggedRun[0], () => "Alet Bosman"), "Alet ran · no boat");
+assert.strictEqual(Score.runLabel(crewFlag[0], (id) => id === "eli" ? "Hardus" : "Hertz"), "Hardus ran · no boat");
+assert.strictEqual(Score.runLabel({ runBoat: "without" }, () => ""), "no boat");
+assert.strictEqual(Score.runLabel({ outing: "laps4", runBoat: "without" }, () => "X"), "");
+assert.strictEqual(Score.distanceLabel(aside[1]), "?10 km");
+assert.strictEqual(Score.distanceLabel(aside[0]), "4 laps");
+assert.strictEqual(Score.distanceLabel({ outing: "unknown" }), "?");
+assert.strictEqual(Score.entryDone(aside[0], poster), true);
+assert.strictEqual(Score.countsInCourse(aside[0]), false);
+assert.strictEqual(Score.countsInCourse(plainRun[0]), true);
+// Absent fields stay the old shape: with boat, on the course, counted.
+assert.strictEqual(Score.countsInCourse(fin("p12", "oldshape", "short", ["ada"], 1000)), true);
+
 // Nothing in the scorer names a dry-run or Splash & Dash points rule.
 const src = require("fs").readFileSync(require("path").join(__dirname, "../tt-score.js"), "utf8");
 const fn = src.slice(src.indexOf("function scoreLeague"), src.lastIndexOf("return {"));

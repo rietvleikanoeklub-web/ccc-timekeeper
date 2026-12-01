@@ -28,6 +28,13 @@
    - Members: editable; import from CCC Bar Tab JSON (paste/upload).
 
   CHANGELOG
+   0.48.0 Each Triple S / Splash & Dash boat can be marked run with the boat
+          (the default) or run without it, and a crew can note who ran.
+          The mark is on the race list, the results, the standings row and
+          the Excel export. It does not change order or points. 4 laps
+          (paddle only) and an unknown distance such as ?10 km can be
+          checked in too; those stay off the league table. Light theme,
+          Landman header and the top-right version stay.
    0.47.0 Race-day screens. Prep is duty, check-in and laps. Race is the clock and
           boat laps only. Info holds rules, the dam reading (with the report date),
           routes and series dates. Standings, the full roster and cloud sync stay
@@ -260,10 +267,13 @@
   .finisher .pos{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto}
   .finisher .nm{flex:1;min-width:0}
-  .finisher .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .finisher .nm b{display:block}
   .tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.3px;vertical-align:middle}
   .tag.long{background:#bfdbfe;color:#1e3a8a}
   .tag.short{background:#fed7aa;color:#9a3412}
+  .tag.laps4{background:#e5e7eb;color:#1f2937}
+  .tag.unknown{background:#fef3c7;color:#92400e}
+  .tag.noboat{background:#fee2e2;color:#991b1b}
   .boatrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);
     border-radius:14px;margin-bottom:8px;background:#fff;min-height:72px;-webkit-tap-highlight-color:transparent}
   .boatrow.active{cursor:pointer}
@@ -322,8 +332,14 @@
   .racehead #btnRace{min-width:118px;max-width:46%}
   .racemeta{font-size:.9rem;color:var(--muted);margin:0 0 6px;line-height:1.25}
   .stillout{font-weight:800;font-size:1rem;margin:4px 0 6px}
-  .checkrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .checkrow{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
   .checkrow:last-child{border-bottom:0}
+  .checktop{display:flex;align-items:center;gap:6px;min-width:0}
+  .checktop b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .checkctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .checkctl .segtog{flex:1 1 100%}
+  .checkctl .segtog button{flex:1;padding:8px 4px;font-size:.82rem;white-space:nowrap}
+  .checkctl select.runwho,.checkctl input.distnote{flex:1 1 100%;width:auto;min-height:44px;margin:0;padding:8px 10px}
   .segtog{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:0 0 auto}
   .segtog button{background:#fff;color:var(--ink);border:0;border-radius:0;min-height:44px;padding:8px 12px;font-size:.95rem}
   .segtog button.on{background:var(--green);color:#fff}
@@ -378,6 +394,7 @@
         <button type="button" class="sm sec" id="setAllLong">Long</button>
         <button type="button" class="sm sec" id="setAllShort">Short</button>
       </div>
+      <p class="small muted" id="runHint" style="margin:0 0 6px"></p>
       <div id="checkList"></div>
       <div id="capQuick"></div>
       <div id="capNewCombo">
@@ -528,6 +545,7 @@
   <section class="view" id="view-standings">
     <div class="backrow"><button type="button" class="ghost sm" data-back="info">Info</button><h1>Results</h1></div>
     <div class="tabs" id="standTabs"></div>
+    <div class="card" id="latestCard" style="display:none"></div>
     <div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
         <h2 style="margin:0" id="standTitle"></h2>
@@ -546,6 +564,7 @@
           +3 bonus for beating your season-best on the same course (unless a buoy was missing).
           +10 bonus after every 10 trials completed. Winner = most points; ties broken by season-best time.
           The same rules apply to Summer, Winter and Triple S. Long and short score as separate groups.
+          A boat that ran without its boat stays in that group and is marked. 4 laps and an unknown distance are listed on the night and are not in this table.
         </div>
       </details>
     </div>
@@ -620,7 +639,7 @@
 <script src="tt-score.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "0.47.0";
+const APP_VERSION = "0.48.0";
 const STORE_KEY = "ccc_tk_v1";
 const WA_GROUP = "CCC Volunteer Timekeepers";
 
@@ -1421,12 +1440,51 @@ function capMemberName(id,dup){const m=S.members.find(x=>x.id===id);if(!m)return
   const k=(m.first||"").trim().toLowerCase();
   return m.first+((dup&&dup.has(k)&&m.last)?(" "+m.last[0]):"");}
 function capName(e,dup){return (e.memberIds||[]).map(id=>capMemberName(id,dup)).join(" & ")||"—";}
-function lapTarget(t,course){return TTScore.lapTarget(t,course);} // long laps + appended short laps; a special TT sets its own
+function lapTarget(t,course,entry){return TTScore.lapTarget(t,course,entry);} // long laps + appended short laps; a special TT sets its own
 function entryTotal(e){return TTScore.entryTotal(e);}
 // "partial" = completed fewer laps than the course. Real time kept, ranked after every full finisher.
 function cmpEntry(a,b){return TTScore.cmpEntry(a,b);}
 function cmpET(a,b){return TTScore.cmpET(a,b);}
 function entryDone(e,t){return TTScore.entryDone(e,t);} // imported results set total+done
+function runMode(e){return TTScore.runMode(e);}
+function entryOuting(e){return TTScore.outingOf(e);}
+function entryRunLabel(e){return TTScore.runLabel(e,id=>{const m=S.members.find(x=>x.id===id);return m?m.first:"";});}
+function escHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+// Triple S and Splash & Dash include a run. The Feb races do not publish a distance, so the run toggle stays off there.
+function nightHasRun(t){
+  if(!t)return false;
+  const view=TTSeries.viewFor(t);
+  if(view)return !view.distanceTbc;
+  return t.season==="Triple S";
+}
+function entryTag(t,e){
+  const o=entryOuting(e);
+  if(o==="laps4")return {cls:"laps4",text:"4 laps"};
+  if(o==="unknown")return {cls:"unknown",text:TTScore.distanceLabel(e)};
+  return {cls:e.course==="short"?"short":"long",text:courseShort(t,e.course)};
+}
+function entryMarks(e){
+  const bits=[];
+  const run=entryRunLabel(e);
+  if(run)bits.push(run);
+  if(e.runExit!=null&&entryOuting(e)!=="laps4")bits.push("exit "+fmtSecs(e.runExit));
+  return bits.join(" · ");
+}
+// 4 laps and an unknown distance are stored on course as well, so a build that
+// only scores "long" and "short" cannot rank them by mistake.
+function setEntryCourse(e,v){
+  if(v==="laps4"||v==="unknown"){
+    e.outing=v; e.course=v; e.noSpeed=true;
+    if(v==="laps4"){delete e.runBoat; delete e.runnerId; delete e.runExit; delete e.distanceLabel;}
+    else if(!e.distanceLabel)e.distanceLabel="?";
+    return;
+  }
+  const was=entryOuting(e);
+  e.course=v==="short"?"short":"long";
+  if(was){delete e.outing; delete e.distanceLabel; delete e.noSpeed;}
+}
+function setEntryRun(e,mode){if(mode==="without")e.runBoat="without"; else delete e.runBoat;}
+function setEntryRunner(e,id){if(id&&(e.memberIds||[]).includes(id))e.runnerId=id; else delete e.runnerId;}
 function raceElapsed(t){return t&&t.startedAt?(Date.now()-t.startedAt)/1000:0;}
 function longKmVal(){return +S.settings.longLapKm||2.3;}
 function shortKmVal(){return +S.settings.shortLapKm||1.4;}
@@ -1434,6 +1492,7 @@ function longShortKmVal(){return +S.settings.longShortLapKm||1.4;} // optional e
 function lapKm(course){return course==="short"?shortKmVal():longKmVal();}
 function trialOf(e){return S.trials.find(t=>t.id===e.trialId);}
 function courseKm(t,course){if(!t)return 0;
+  if(course!=="long"&&course!=="short")return null; // 4 laps and unknown distances have no league km
   if(course!=="short"&&t.special&&+t.special.km)return +t.special.km; // special TT: fixed distance
   const view=TTSeries.viewFor(t);
   if(view){ if(view.distanceTbc) return null; return course==="short"?view.shortKm:view.longKm; }
@@ -1447,7 +1506,7 @@ function courseName(t,course){ // label for a course on a given night ("Long" or
   return "Long";}
 function courseTabName(t,course){return courseName(t,course);}
 function entryKm(e){return courseKm(trialOf(e),e.course);}
-function entrySpeed(e){if(e.noSpeed)return null; // non-standard distance that night — speed not comparable
+function entrySpeed(e){if(e.noSpeed||entryOuting(e))return null; // non-standard distance that night — speed not comparable
   const tot=entryTotal(e);const sp=tot?entryKm(e)/(tot/3600):null;return (sp&&sp<40)?sp:null;} // km/h
 /* sunset-based suggestion for the long course (each ~10 min later sunset adds a lap) */
 // Suggest the LONGEST course a back-marker can finish before sunset, computed from the real numbers
@@ -1564,20 +1623,56 @@ function syncLapPanels(){
 }
 function renderCheckin(){
   const el=$("#checkList"); if(!el)return;
+  const hint=$("#runHint");
   const t=currentTrial();
-  if(!t){el.innerHTML='<p class="muted small" style="margin:0">Nobody checked in yet.</p>';return;}
+  if(!t){
+    if(hint)hint.textContent="";
+    el.innerHTML='<p class="muted small" style="margin:0">Nobody checked in yet.</p>';return;}
+  const runNight=nightHasRun(t);
+  if(hint)hint.textContent=runNight?"Boat = run with the boat. No boat = run without it. 4 laps is paddle only.":"";
   const ents=S.entries.filter(e=>e.trialId===t.id);
   const dup=trialFirstNameDupes(t.id);
-  el.innerHTML=ents.length?ents.map(e=>`<div class="checkrow">
-      <div class="grow"><b>${capName(e,dup)}</b> <span class="tag ${e.course}">${e.boat}</span></div>
-      <div class="segtog">
-        <button type="button" class="${e.course!=="short"?"on":""}" data-setc="${e.id}" data-c="long">Long</button>
-        <button type="button" class="${e.course==="short"?"on":""}" data-setc="${e.id}" data-c="short">Short</button>
-      </div>
-    </div>`).join(""):'<p class="muted small" style="margin:0">Nobody checked in yet.</p>';
+  const kindOf=e=>{const o=entryOuting(e);return o||(e.course==="short"?"short":"long");};
+  el.innerHTML=ents.length?ents.map(e=>{
+    const tag=entryTag(t,e), kind=kindOf(e);
+    const kinds=[["long","Long"],["short","Short"],["laps4","4 laps"],["unknown","?"]];
+    const courseTog=`<div class="segtog">`+kinds.map(([v,lab])=>
+      `<button type="button" class="${kind===v?"on":""}" data-setc="${e.id}" data-c="${v}">${lab}</button>`).join("")+`</div>`;
+    let runTog="";
+    if(runNight&&kind!=="laps4"){
+      const mode=runMode(e);
+      runTog=`<div class="segtog" aria-label="Run">`+[["with","Boat"],["without","No boat"]].map(([v,lab])=>
+        `<button type="button" class="${mode===v?"on":""}" data-run="${e.id}" data-m="${v}">${lab}</button>`).join("")+`</div>`;
+      if((e.memberIds||[]).length>1){
+        const opts=`<option value="">Who ran</option>`+(e.memberIds||[]).map(id=>{
+          const m=S.members.find(x=>x.id===id); const lab=m?m.first:"—";
+          return `<option value="${escHtml(id)}"${e.runnerId===id?" selected":""}>${escHtml(lab)} ran</option>`;
+        }).join("");
+        runTog+=`<select class="runwho" data-runner="${e.id}" aria-label="Who ran">${opts}</select>`;
+      }
+    }
+    const dist=kind==="unknown"
+      ?`<input class="distnote" data-dist="${e.id}" value="${escHtml(e.distanceLabel||"?")}" placeholder="?10 km" aria-label="Distance" inputmode="text">`:"";
+    return `<div class="checkrow">
+      <div class="checktop"><b>${capName(e,dup)}</b> <span class="tag ${tag.cls}">${escHtml(tag.text)}</span> <span class="tag">${escHtml(e.boat)}</span></div>
+      <div class="checkctl">${courseTog}${runTog}${dist}</div>
+    </div>`;
+  }).join(""):'<p class="muted small" style="margin:0">Nobody checked in yet.</p>';
   $$("#checkList [data-setc]").forEach(b=>b.onclick=()=>{
-    const ent=S.entries.find(x=>x.id===b.dataset.setc); if(!ent||ent.course===b.dataset.c)return;
-    ent.course=b.dataset.c; save(); renderCheckin(); renderEntrants(); renderReady();
+    const ent=S.entries.find(x=>x.id===b.dataset.setc); if(!ent||kindOf(ent)===b.dataset.c)return;
+    setEntryCourse(ent,b.dataset.c); save(); renderCheckin(); renderEntrants(); renderReady();
+  });
+  $$("#checkList [data-run]").forEach(b=>b.onclick=()=>{
+    const ent=S.entries.find(x=>x.id===b.dataset.run); if(!ent||runMode(ent)===b.dataset.m)return;
+    setEntryRun(ent,b.dataset.m); save(); renderCheckin(); renderEntrants();
+  });
+  $$("#checkList [data-runner]").forEach(s=>s.onchange=()=>{
+    const ent=S.entries.find(x=>x.id===s.dataset.runner); if(!ent)return;
+    setEntryRunner(ent,s.value); save(); renderCheckin(); renderEntrants();
+  });
+  $$("#checkList [data-dist]").forEach(s=>s.onchange=()=>{
+    const ent=S.entries.find(x=>x.id===s.dataset.dist); if(!ent)return;
+    ent.distanceLabel=(s.value||"").trim()||"?"; save(); renderCheckin(); renderEntrants();
   });
 }
 function renderReady(){
@@ -1586,10 +1681,12 @@ function renderReady(){
   const duty=S.roster.find(r=>r.date===key);
   const t=S.trials.find(x=>x.date===key);
   const ents=t?S.entries.filter(e=>e.trialId===t.id):[];
-  const nL=ents.filter(e=>e.course!=="short").length;
+  const nL=ents.filter(e=>e.course==="long").length;
+  const nS=ents.filter(e=>e.course==="short").length;
+  const nO=ents.length-nL-nS;
   el.innerHTML=`<div class="readygrid">
       <div><div class="muted small">Timekeeper</div><b>${duty?duty.who:"Nobody"}</b></div>
-      <div style="text-align:right"><div class="muted small">Checked in</div><b>${ents.length}</b><div class="small muted">${nL} long · ${ents.length-nL} short</div></div>
+      <div style="text-align:right"><div class="muted small">Checked in</div><b>${ents.length}</b><div class="small muted">${nL} long · ${nS} short${nO?` · ${nO} other`:""}</div></div>
     </div>`;
 }
 function setAllCourse(course){
@@ -1597,7 +1694,7 @@ function setAllCourse(course){
   if(!t){toast("Open the race first");return;}
   const ents=S.entries.filter(e=>e.trialId===t.id);
   if(!ents.length){toast("No boats checked in");return;}
-  ents.forEach(e=>{e.course=course;});
+  ents.forEach(e=>{if(!entryOuting(e))e.course=course;});
   save(); renderCheckin(); renderEntrants(); renderReady();
   toast(course==="short"?"All boats set to short":"All boats set to long");
 }
@@ -1786,20 +1883,24 @@ function renderEntrants(){
   const done=list.filter(e=>entryDone(e,t)).sort(cmpEntry);
   $("#capCount").textContent=active.length?(active.length+" still out"):(done.length?"All boats in":"");
   const dup=trialFirstNameDupes(t.id);
-  const rowActive=e=>{const tgt=lapTarget(t,e.course);const n=e.splits.length;
+  const rowMeta=(e,rest)=>{const tag=entryTag(t,e); const marks=entryMarks(e);
+    return `<span class="tag ${tag.cls}">${escHtml(tag.text)}</span> ${escHtml(e.boat)}${marks?` · ${escHtml(marks)}`:""}${rest?` · ${rest}`:""}`;};
+  const rowActive=e=>{const tgt=lapTarget(t,e.course,e);const n=e.splits.length;
     const last=n?fmtClock(e.splits[n-1]-(n>1?e.splits[n-2]:0)):null;
     const action=n+1>=tgt?"Finish":"Lap";
     return `<div class="boatrow active" data-lap="${e.id}">
       <div class="bl"><b>${capName(e,dup)}</b>
-        <div class="small muted"><span class="tag ${e.course}">${courseShort(t,e.course)}</span> ${e.boat} · lap ${n}/${tgt}${n?` · ${fmtClock(entryTotal(e))}${last?` · last ${last}`:""}`:""}</div></div>
+        <div class="small muted">${rowMeta(e,`lap ${n}/${tgt}`+(n?` · ${fmtClock(entryTotal(e))}`+(last?` · last ${last}`:""):""))}</div></div>
       ${n?`<button class="undo" type="button" data-undo="${e.id}" aria-label="Undo lap">↩</button>`:""}
       <button class="undo" type="button" data-editb="${e.id}" aria-label="Edit boat">⚙</button>
       <span class="lapbtn">${action}</span></div>`;};
   const orderOnly=!!t.orderOnly;
   const rowDone=e=>{const sp=orderOnly?null:entrySpeed(e),imp=!orderOnly&&entryImproved(e);
+    const lapsBit=orderOnly?"order":entryOuting(e)==="laps4"?"paddle only":(e.splits&&e.splits.length?e.splits.length+" laps":"");
+    const rest=[imp?"PB":"",lapsBit,sp&&sp<40?fmtSpeed(sp):""].filter(Boolean).join(" · ");
     return `<div class="boatrow done">
       <div class="bl"><b>${capName(e,dup)}</b>
-        <div class="small muted"><span class="tag ${e.course}">${courseShort(t,e.course)}</span> ${e.boat}${imp?" · PB":""} · ${orderOnly?"order":e.splits.length+" laps"+(sp&&sp<40?" · "+fmtSpeed(sp):"")}</div></div>
+        <div class="small muted">${rowMeta(e,rest)}</div></div>
       <span class="num">${orderOnly?"":fmtClock(entryTotal(e))}</span>
       ${e.splits&&e.splits.length?`<button class="undo" type="button" data-undo="${e.id}" aria-label="Undo finish">↩</button>`:""}
       <button class="undo" type="button" data-editb="${e.id}" aria-label="Edit boat">⚙</button></div>`;};
@@ -1837,7 +1938,7 @@ function clearTest(){
   const recorded=!!t.startedAt||ents.some(e=>(e.splits&&e.splits.length)||e.total!=null||e.done);
   if(!recorded){toast("Nothing to clear — no laps or clock yet");return;}
   if(!confirm("Clear all test laps and reset the clock?\n\nThe "+ents.length+" boat(s) stay on the list. Real results from other races are not affected."))return;
-  ents.forEach(e=>{e.splits=[];delete e.total;delete e.done;e.lastTap=0;});
+  ents.forEach(e=>{e.splits=[];delete e.total;delete e.done;delete e.runExit;e.lastTap=0;});
   t.startedAt=null;
   save();rebuildPaddlerSelects();renderCapture();toast("Test cleared — ready for the real race 🏁");
 }
@@ -1867,15 +1968,33 @@ function editBoat(eid){
   const splits=e.splits&&e.splits.length?e.splits:(e.total!=null?[e.total]:[]);
   const timeFields=splits.length?`<label class="muted" style="margin-top:8px">Lap times (mm:ss.t — last is the total)</label>`
     +splits.map((s,i)=>`<input class="ebT" data-i="${i}" value="${fmtClock(s)}" inputmode="decimal" style="margin-bottom:6px">`).join(""):"";
+  const kind=entryOuting(e)||(e.course==="short"?"short":"long");
+  const seg=(id,opts,cur)=>`<div class="segtog" id="${id}">`+opts.map(([v,lab])=>
+    `<button type="button" class="${v===cur?"on":""}" data-v="${v}">${lab}</button>`).join("")+`</div>`;
+  const runnerOpts=`<option value="">Who ran</option>`+(e.memberIds||[]).map(id=>{
+    const m=S.members.find(x=>x.id===id);
+    return `<option value="${escHtml(id)}"${e.runnerId===id?" selected":""}>${escHtml(m?m.first:"—")} ran</option>`;
+  }).join("");
+  const showRun=nightHasRun(t);
   const body=`<div class="row wrap">
       <div style="width:110px"><label>Boat</label><select id="ebBoat">${BOATS.map(b=>`<option ${b===e.boat?"selected":""}>${b}</option>`).join("")}</select></div>
-      <div class="grow"><label>Course</label><select id="ebCourse"><option value="long" ${e.course!=="short"?"selected":""}>${TTSeries.viewFor(t)?TTSeries.viewFor(t).longLabel:"Long"}</option><option value="short" ${e.course==="short"?"selected":""}>${TTSeries.viewFor(t)?TTSeries.viewFor(t).shortLabel:"Short"}</option></select></div>
+      <div class="grow"><label>Course</label>${seg("ebCourse",[["long","Long"],["short","Short"],["laps4","4 laps"],["unknown","?"]],kind)}</div>
+    </div>
+    <div id="ebRunRow" style="${showRun&&kind!=="laps4"?"":"display:none"}">
+      <label>Run</label>${seg("ebRun",[["with","With boat"],["without","No boat"]],runMode(e))}
+      ${(e.memberIds||[]).length>1?`<label>Who ran (optional)</label><select id="ebRunner">${runnerOpts}</select>`:`<select id="ebRunner" class="sr">${runnerOpts}</select>`}
+      <label>Run exit (mm:ss, blank if none)</label><input id="ebRunExit" value="${e.runExit!=null?escHtml(fmtSecs(e.runExit)):""}" placeholder="14:53" inputmode="numeric">
+    </div>
+    <div id="ebDistRow" style="${kind==="unknown"?"":"display:none"}">
+      <label>Distance as written</label><input id="ebDist" value="${escHtml(e.distanceLabel||"?")}" placeholder="?10 km">
     </div>
     <div id="ebPaddlers">${padFields(e.boat,e.memberIds)}</div>
     ${timeFields}
     <button class="ghost danger" id="ebRemove" style="width:100%;margin-top:12px">Remove this boat</button>`;
   openModal("Edit boat",body,()=>{
-    const boat=$("#ebBoat").value, course=$("#ebCourse").value;
+    const boat=$("#ebBoat").value;
+    const courseBtn=$("#ebCourse button.on");
+    const course=courseBtn?courseBtn.dataset.v:"long";
     const raw=$$("#ebPaddlers .ebP").map(s=>{
       if(s.value==="__guest__"){const gi=$(`#ebPaddlers .ebGuest[data-i="${s.dataset.i}"]`);
         return {guest:true,name:(gi&&gi.value||"").trim()};}
@@ -1887,12 +2006,35 @@ function editBoat(eid){
       if(vals.some(v=>v==null)){toast("Bad time — use mm:ss or mm:ss.t");return false;}
       for(let i=1;i<vals.length;i++)if(vals[i]<vals[i-1]){toast("Lap times out of order");return false;}
       e.splits=vals; if(e.total!=null)e.total=vals[vals.length-1];}
+    let exitSec=null;
+    if(course!=="laps4"&&nightHasRun(t)){
+      const exitRaw=($("#ebRunExit").value||"").trim();
+      if(exitRaw){exitSec=parseTime(exitRaw); if(exitSec==null){toast("Run exit — use mm:ss");return false;}}
+    }
     const ids=raw.map(r=>r.guest?addGuest(r.name):r.id);
-    e.boat=boat; e.course=course; e.memberIds=ids; e.lastTap=Date.now();
+    setEntryCourse(e,course);
+    e.boat=boat; e.memberIds=ids; e.lastTap=Date.now();
+    if(entryOuting(e)!=="laps4"&&nightHasRun(t)){
+      const runBtn=$("#ebRun button.on");
+      setEntryRun(e,runBtn?runBtn.dataset.v:"with");
+      setEntryRunner(e,$("#ebRunner").value);
+      if(exitSec==null)delete e.runExit; else e.runExit=exitSec;
+    }
+    if(entryOuting(e)==="unknown")e.distanceLabel=($("#ebDist").value||"").trim()||"?";
+    if(e.runnerId&&!ids.includes(e.runnerId))delete e.runnerId;
     ids.forEach(id=>{const m=S.members.find(x=>x.id===id);if(m&&!m.guest)m.boat=boat;});
     dedupeTrialMembers(t.id,e.id); // moving a paddler in here removes them from their old boat
     save();rebuildPaddlerSelects();renderCapture();toast("Boat updated");
   },"Save");
+  $$("#ebCourse button, #ebRun button").forEach(b=>b.onclick=()=>{
+    [...b.parentElement.children].forEach(x=>{if(x.tagName==="BUTTON")x.classList.toggle("on",x===b);});
+    if(b.parentElement.id==="ebCourse"){
+      const v=b.dataset.v;
+      const run=$("#ebRunRow"), dist=$("#ebDistRow");
+      if(run)run.style.display=(nightHasRun(t)&&v!=="laps4")?"":"none";
+      if(dist)dist.style.display=v==="unknown"?"":"none";
+    }
+  });
   // changing boat type adds/removes paddler slots
   $("#ebBoat").onchange=()=>{const cur=$$(".ebP").map(s=>s.value);$("#ebPaddlers").innerHTML=padFields($("#ebBoat").value,cur);};
   $("#ebPaddlers").addEventListener("change",ev=>{if(!ev.target.classList.contains("ebP"))return;
@@ -1955,26 +2097,63 @@ $("#capAdd").addEventListener("click",()=>{
   toast("Added "+entryName(ent)+(moved?" · moved from another boat":""));
 });
 /* --- results message for WhatsApp --- */
+function finishGroups(t){
+  const done=S.entries.filter(e=>e.trialId===t.id&&entryDone(e,t)&&entryTotal(e)!=null);
+  const pack=list=>list.map(e=>({e,total:entryTotal(e)})).sort(cmpET);
+  const groups=[];
+  ["long","short"].forEach(course=>{
+    const rows=pack(done.filter(e=>e.course===course&&!entryOuting(e)));
+    if(rows.length)groups.push({scored:true,course,title:courseName(t,course),rows});
+  });
+  const laps=pack(done.filter(e=>entryOuting(e)==="laps4"));
+  if(laps.length)groups.push({scored:false,course:"laps4",title:"4 laps",note:"Paddle only. Not in the league.",rows:laps});
+  const unk={};
+  done.filter(e=>entryOuting(e)==="unknown").forEach(e=>{
+    const k=TTScore.distanceLabel(e); (unk[k]=unk[k]||[]).push(e);
+  });
+  Object.keys(unk).forEach(k=>{
+    groups.push({scored:false,course:"unknown",title:k,note:"Distance not confirmed. Not in the league.",rows:pack(unk[k])});
+  });
+  return groups;
+}
 function buildResults(t){
   const lines=[`🏆 *CCC Time Trial — ${fmtDate(t.date)}* (${t.season})`];
   if(t.weather)lines.push("🌤 "+weatherLine(t.weather));
   if(t.damLevel)lines.push(damLine(t.damLevel,{full:true}));
   const orderOnly=!!t.orderOnly; // finishing ORDER captured but no valid times (e.g. clock failed)
-  ["long","short"].forEach(course=>{
-    const g=S.entries.filter(e=>e.trialId===t.id&&e.course===course&&entryDone(e,t))
-      .map(e=>({e,total:entryTotal(e)})).sort(cmpET);
-    if(!g.length)return;
-    const km=orderOnly?0:courseKm(t,course);
-    const distBit=TTSeries.viewFor(t)&&TTSeries.viewFor(t).distanceTbc?" — distance TBC":(km?` (${Number(km).toFixed(1)} km)`:"");
-    lines.push("\n*"+courseName(t,course).toUpperCase()+(course==="short"?" COURSE":(t.special?"":" COURSE"))+distBit+"*");
-    g.forEach((x,i)=>{const sp=orderOnly?null:entrySpeed(x.e),imp=!orderOnly&&entryImproved(x.e);
-      lines.push(`${i+1}. ${entryName(x.e)} (${x.e.boat})${orderOnly?"":` — ${fmtClock(x.total)}`}${sp?" · "+sp.toFixed(1)+"km/h":""}${imp?" ⬆PB":""}`);});
+  finishGroups(t).forEach(g=>{
+    const km=orderOnly||!g.scored?0:courseKm(t,g.course);
+    const distBit=!g.scored?"":(TTSeries.viewFor(t)&&TTSeries.viewFor(t).distanceTbc?" — distance TBC":(km?` (${Number(km).toFixed(1)} km)`:""));
+    lines.push("\n*"+g.title.toUpperCase()+(g.scored?(g.course==="short"?" COURSE":(t.special?"":" COURSE")):"")+distBit+"*");
+    if(g.note)lines.push("_"+g.note+"_");
+    g.rows.forEach((x,i)=>{const sp=orderOnly||!g.scored?null:entrySpeed(x.e),imp=!orderOnly&&g.scored&&entryImproved(x.e);
+      const marks=entryMarks(x.e);
+      lines.push(`${i+1}. ${entryName(x.e)} (${x.e.boat})${orderOnly?"":` — ${fmtSecs(x.total)}`}${marks?" · "+marks:""}${sp?" · "+sp.toFixed(1)+"km/h":""}${imp?" ⬆PB":""}`);});
   });
   if(orderOnly)lines.push("\n_(finishing order — clock not run, no times)_");
   const dnf=S.entries.filter(e=>e.trialId===t.id&&!entryDone(e,t)).length;
   if(dnf)lines.push(`\n(${dnf} boat${dnf>1?"s":""} did not finish)`);
   lines.push("\nWell done all! 🛶");
   return lines.join("\n");
+}
+function renderLatestNight(){
+  const el=$("#latestCard"); if(!el)return;
+  const done=S.trials.filter(t=>!t.test&&t.season!=="Test"&&S.entries.some(e=>e.trialId===t.id&&entryDone(e,t)))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+  const t=done[done.length-1];
+  if(!t){el.style.display="none";el.innerHTML="";return;}
+  el.style.display="";
+  const groups=finishGroups(t);
+  let h=`<h2>${fmtDate(t.date)}</h2>`;
+  if(!groups.length){el.innerHTML=h+'<p class="muted small">No finishers yet.</p>';return;}
+  groups.forEach(g=>{
+    h+=`<div class="small" style="margin-top:8px;font-weight:800;color:var(--muted)">${escHtml(g.title)}${g.note?` · ${escHtml(g.note)}`:""}</div>`;
+    g.rows.forEach((x,i)=>{
+      const marks=entryMarks(x.e);
+      h+=`<div class="finisher"><span class="pos">${i+1}</span><span class="nm"><b>${escHtml(entryName(x.e))}</b><span class="small muted">${escHtml(x.e.boat)}${marks?" · "+escHtml(marks):""}</span></span><span class="num">${fmtSecs(x.total)}</span></div>`;
+    });
+  });
+  el.innerHTML=h;
 }
 $("#capShare").addEventListener("click",()=>{const t=currentTrial();if(!t){toast("No race");return;}
   if(!S.entries.some(e=>e.trialId===t.id&&entryDone(e,t))){toast("No finishers yet");return;}
@@ -2026,7 +2205,7 @@ function computeMixedStandings(courseFilter){
     if(t.date.slice(5,7)!=="08")return; // August league
     ["long","short"].forEach(course=>{
       if(courseFilter&&courseFilter!=="ALL"&&course!==courseFilter)return;
-      const g=S.entries.filter(e=>e.trialId===t.id&&e.course===course&&entryDone(e,t)&&isMixedK2(e))
+      const g=S.entries.filter(e=>e.trialId===t.id&&e.course===course&&!entryOuting(e)&&entryDone(e,t)&&isMixedK2(e))
         .map(e=>({e,total:entryTotal(e)})).sort(cmpET);
       g.forEach((x,i)=>{ // rank among MIXED crews only (5th K2 overall can still be 1st mixed)
         const key=[...x.e.memberIds].sort().join("|");
@@ -2055,6 +2234,7 @@ function seriesStandHtml(){
     <div class="small muted" style="margin-top:8px">No paddlers or results are loaded for these nights. A timekeeper starts a race from Tonight on the night itself.</div>`;
 }
 function renderStandings(){
+  renderLatestNight();
   const seasons=[["Summer","Summer"],["Winter","Winter"],["Triple S","Triple S"],["Mixed K2","Mixed K2"],["2026/27","2026/27"]];
   $("#standTabs").innerHTML=seasons.map(([id,label])=>`<button class="${id===standSeason?"on":""}" data-s="${id}">${label}</button>`).join("");
   $$("#standTabs button").forEach(b=>b.onclick=()=>{standSeason=b.dataset.s;renderStandings();});
@@ -2095,7 +2275,7 @@ function renderStandings(){
   const rows=computeStandings(standSeason,standClass,standCourse);
   if(!rows.length){$("#standTable").innerHTML='<div class="empty">No results captured for '+standSeason+(standCourse==="ALL"?"":" "+standCourse)+' yet.</div>';renderRecords();return;}
   $("#standTable").innerHTML=`<table><thead><tr><th>#</th><th>Paddler</th><th class="num">Trials</th><th class="num">Best</th><th class="num">Points</th></tr></thead><tbody>${
-    rows.map((r,i)=>`<tr data-mid="${r.id}" style="cursor:pointer"><td>${i+1}</td><td>${r.name}</td><td class="num">${r.count}</td><td class="num">${fmtSecs(r.best)}</td><td class="num"><b>${r.pts}</b></td></tr>`).join("")
+    rows.map((r,i)=>`<tr data-mid="${r.id}" style="cursor:pointer"><td>${i+1}</td><td>${escHtml(r.name)}${r.without?` <span class="tag noboat">no boat ×${r.without}</span>`:""}</td><td class="num">${r.count}</td><td class="num">${fmtSecs(r.best)}</td><td class="num"><b>${r.pts}</b></td></tr>`).join("")
   }</tbody></table><div class="small muted" style="margin-top:6px">Tap a paddler for their stats.</div>`;
   $$("#standTable tr[data-mid]").forEach(tr=>tr.onclick=()=>showMemberStats(tr.dataset.mid));
   renderRecords();
@@ -2108,13 +2288,15 @@ function buildAOAs(season){
   // simpler fixed header
   standAOA.length=0; standAOA.push(["Rank","Paddler","Trials","Best time","Points"]);
   stand.forEach((r,i)=>standAOA.push([i+1,r.name,r.count,fmtClock(r.best),r.pts]));
-  const resAOA=[["Date","Course","Pos","Crew","Boat","Total","Avg km/h","PB","Points"]];
+  const resAOA=[["Date","Course","Pos","Crew","Boat","Total","Avg km/h","PB","Points","Run","Runner","Run exit"]];
   S.trials.filter(t=>t.season===season).sort((a,b)=>a.date.localeCompare(b.date)).forEach(t=>{
-    ["long","short"].forEach(course=>{
-      const g=S.entries.filter(e=>e.trialId===t.id&&e.course===course&&entryDone(e,t))
-        .map(e=>({e,total:entryTotal(e)})).sort(cmpET);
-      g.forEach((x,i)=>{const sp=entrySpeed(x.e);
-        resAOA.push([t.date,course,i+1,x.e.memberIds.map(memberName).join(" & "),x.e.boat,fmtClock(x.total),sp?sp.toFixed(1):"",entryImproved(x.e)?"yes":"",pointsForPosition(i+1)]);});
+    finishGroups(t).forEach(g=>{
+      g.rows.forEach((x,i)=>{const sp=g.scored?entrySpeed(x.e):null;
+        const runner=x.e.runnerId?memberName(x.e.runnerId):"";
+        resAOA.push([t.date,g.scored?g.course:g.title,i+1,x.e.memberIds.map(memberName).join(" & "),x.e.boat,
+          fmtSecs(x.total),sp?sp.toFixed(1):"",g.scored&&entryImproved(x.e)?"yes":"",
+          g.scored?pointsForPosition(i+1):"",runMode(x.e)==="without"?"without boat":(entryOuting(x.e)==="laps4"?"":"with boat"),
+          runner,x.e.runExit!=null?fmtSecs(x.e.runExit):""]);});
     });
   });
   return {standAOA,resAOA};
@@ -2290,15 +2472,19 @@ function memberStats(mid){
     const t=trialOf(e);if(!t||!entryDone(e,t))return;
     const tot=entryTotal(e);if(tot==null)return;
     const sp=entrySpeed(e);
-    const grp=S.entries.filter(x=>x.trialId===t.id&&x.course===e.course&&entryDone(x,t))
-      .sort(cmpEntry);
-    const seriesNight=TTSeries.isSeriesTrial(t);
+    const mine=entryOuting(e);
+    const grp=S.entries.filter(x=>x.trialId===t.id&&entryDone(x,t)&&(mine
+      ?entryOuting(x)===mine&&TTScore.distanceLabel(x)===TTScore.distanceLabel(e)
+      :x.course===e.course&&!entryOuting(x))).sort(cmpEntry);
+    const seriesNight=TTSeries.isSeriesTrial(t)&&!mine;
+    const view=seriesNight?TTSeries.viewFor(t):null;
     st.results.push({date:t.date,course:e.course,boat:e.boat,total:tot,speed:seriesNight?null:sp,
-      pos:grp.findIndex(x=>x.id===e.id)+1,of:grp.length,pb:!seriesNight&&entryImproved(e),
-      series:seriesNight,seriesLabel:seriesNight?(e.course==="short"?TTSeries.viewFor(t).shortLabel:TTSeries.viewFor(t).longLabel):""});
-    if(!seriesNight&&entryImproved(e))st.pbCount++;
+      pos:grp.findIndex(x=>x.id===e.id)+1,of:grp.length,pb:!seriesNight&&!mine&&entryImproved(e),
+      series:seriesNight,seriesLabel:mine?TTScore.distanceLabel(e):(view?(e.course==="short"?view.shortLabel:view.longLabel):""),
+      marks:entryMarks(e)});
+    if(!seriesNight&&!mine&&entryImproved(e))st.pbCount++;
     st.total++;if(!st.firstDate||t.date<st.firstDate)st.firstDate=t.date;
-    if(seriesNight)return; // paddle+run nights stay in the results list and out of paddle PBs
+    if(seriesNight||mine)return; // paddle+run nights, 4 laps and unknown distances stay out of paddle PBs
     const cf=st.craft[(e.boat||"K")[0]==="S"?"ski":"kayak"]=st.craft[(e.boat||"K")[0]==="S"?"ski":"kayak"]||{n:0,best:null,bestSpeed:null};
     cf.n++;if(cf.best==null||tot<cf.best)cf.best=tot;if(sp&&(cf.bestSpeed==null||sp>cf.bestSpeed))cf.bestSpeed=sp;
     const c=st.courses[e.course]=st.courses[e.course]||{n:0,best:null,bestDate:null,bestSpeed:null,spSum:0,spN:0,wins:0};
@@ -2331,21 +2517,21 @@ function clubRecords(){
   const out={course:{long:{},short:{}},lap:{long:null,short:null}};
   const better=(cur,cand,hiGood)=>cur==null||(hiGood?cand.val>cur.val:cand.val<cur.val);
   S.entries.forEach(e=>{
-    const t=trialOf(e);if(!t||!entryDone(e,t)||TTSeries.isSeriesTrial(t))return;
+    const t=trialOf(e);if(!t||!entryDone(e,t)||TTSeries.isSeriesTrial(t)||entryOuting(e))return;
     const tot=entryTotal(e);if(tot==null)return;
     const sp=entrySpeed(e);
     const crew=(e.memberIds||[]).map(id=>S.members.find(m=>m.id===id)).filter(Boolean);
     if(!crew.length)return;
     const allF=crew.every(m=>m.sex==="F");
     const name=crew.map(memberFull).join(" & ");
-    if(sp){
+    if(sp&&out.course[e.course]){
       const rec={val:sp,name,boat:e.boat,date:t.date,time:tot};
       const C=out.course[e.course];
       if(better(C.overall,rec,true))C.overall=rec;
       if(better(C[e.boat],rec,true))C[e.boat]=rec;
       if(allF&&better(C.women,rec,true))C.women=rec;
     }
-    if(e.splits&&e.splits.length>1){
+    if(e.splits&&e.splits.length>1&&!entryOuting(e)){
       e.splits.forEach((s,i)=>{const dur=i?s-e.splits[i-1]:s;
         const kind=e.course==="short"?"short":(i<(t.lapsLong||2)?"long":"short");
         const lr={val:dur,name,boat:e.boat,date:t.date};
@@ -2410,8 +2596,8 @@ function showMemberStats(mid){
     body+=`<div class="small" style="margin-top:10px;font-weight:800;color:var(--muted)">RECENT RESULTS</div>`;
     st.results.slice(0,6).forEach(r=>{
       const tag=r.series?r.seriesLabel:r.course;
-      body+=row(fmtDate(r.date)+` <span class="tag ${r.course}">${r.series?tag:r.boat}</span>`,
-        fmtClock(r.total)+` · P${r.pos}/${r.of}`+(r.series?"":((r.speed&&r.speed<40)?" · "+r.speed.toFixed(1)+"km/h":"")+(r.pb?" ⬆PB":"")));
+      body+=row(fmtDate(r.date)+` <span class="tag ${r.course}">${r.series||r.seriesLabel?escHtml(tag):r.boat}</span>`,
+        fmtSecs(r.total)+` · P${r.pos}/${r.of}`+(r.marks?" · "+escHtml(r.marks):"")+(r.series?"":((r.speed&&r.speed<40)?" · "+r.speed.toFixed(1)+"km/h":"")+(r.pb?" ⬆PB":"")));
     });
   }
   openModal("📊 "+memberLabel(mid),body,null,"Close");
