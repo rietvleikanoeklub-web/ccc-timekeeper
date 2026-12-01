@@ -3,7 +3,7 @@
 Single-file PWA for Centurion Canoe Club Thursday time trials. Mirrors the CCC Bar Tab
 pattern (one `index.html`, deploy to GitHub Pages, cloud sync via Google Apps Script + Drive JSON).
 
-**Status:** v0.47.0. **LIVE:** https://rietvleikanoeklub-web.github.io/ccc-timekeeper/
+**Status:** v0.48.0. **LIVE:** https://rietvleikanoeklub-web.github.io/ccc-timekeeper/
 Installable PWA (offline app shell). Works offline (localStorage) and syncs to Google Drive once the
 Apps Script backend below is connected.
 
@@ -63,7 +63,7 @@ The timekeeping app itself does not need that redeploy.
 - **Prep** — auto-computes the next Thursday's season, start time (17:00 winter / 17:15 summer),
   and distance/laps; shows assigned timekeeper + sunset; builds a WhatsApp announcement.
 - **Roster** — 2026 schedule preloaded; per-person reminder + "request swap" via WhatsApp; reassign.
-- **Race** — live **lap timer**: race clock, colour-coded LONG/SHORT tags. Tap a boat
+- **Race** — live **lap timer**: race clock, colour-coded LONG/SHORT tags. On a Triple S / Splash & Dash night each boat can be marked run with the boat (the default) or run without it, and a crew can note who ran. 4 laps (paddle only) and an unknown distance stay off the league table. The mark does not change the order or the points. Tap a boat
   each time it crosses to record a lap split; finished boats sink to a Finished section. "Use last
   week's list" suggestion to start a race fast. Per-night editable lap counts (Long/Short).
   **Crew boats**: K2/S2 = 2 paddlers, K3/S3 = 3 (the Add-boat form shows N paddler pickers by boat

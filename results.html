@@ -38,6 +38,8 @@ tr:last-child td{border-bottom:0}
 .grp{margin:14px 0 6px;font-size:13px;color:var(--acc);font-weight:700;letter-spacing:.3px}
 .star{color:var(--gold)}
 .pb{color:var(--win);font-size:11px;margin-left:5px}
+.mark{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#ffb4b4}
+.noboat{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;background:#3a2430;color:#ffb4b4;font-size:11px;font-weight:700}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
 .foot a{color:var(--acc)}
 .cta{display:block;text-align:center;background:var(--acc);color:#04121d;font-weight:700;
@@ -73,6 +75,7 @@ const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const longKm =()=>+S.settings.longLapKm||2.3;
 const shortKm=()=>+S.settings.shortLapKm||1.4;
 function courseKm(t,c){if(!t)return 0;
+  if(c!=="long"&&c!=="short")return null;
   if(c!=="short"&&t.special&&+t.special.km)return +t.special.km;
   const view=TTSeries.viewFor(t);
   if(view){ if(view.distanceTbc) return null; return c==="short"?view.shortKm:view.longKm; }
@@ -89,8 +92,17 @@ const entryTotal=e=>TTScore.entryTotal(e);
 const cmpET=(a,b)=>TTScore.cmpET(a,b);
 const entryDone=(e,t)=>TTScore.entryDone(e,t);
 function entrySpeed(e){const t=S.trials.find(x=>x.id===e.trialId);const tot=entryTotal(e);
-  if(e.noSpeed||!t||!tot)return null;const v=courseKm(t,e.course)/(tot/3600);return (v>0&&v<40)?v:null;}
+  if(e.noSpeed||TTScore.outingOf(e)||!t||!tot)return null;const v=courseKm(t,e.course)/(tot/3600);return (v>0&&v<40)?v:null;}
 function fmtClock(s){if(s==null)return"—";const m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x.toFixed(1);}
+function fmtSecs(s){if(s==null)return"—";const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=Math.round(s%60);
+  const p=n=>String(n).padStart(2,"0"); return (h?h+":"+p(m):m)+":"+p(x);}
+function entryMarks(e){
+  const bits=[];
+  const run=TTScore.runLabel(e,id=>{const m=S.members.find(x=>x.id===id);return m?m.first:"";});
+  if(run)bits.push(run);
+  if(e.runExit!=null&&TTScore.outingOf(e)!=="laps4")bits.push("exit "+fmtSecs(e.runExit));
+  return bits.join(" · ");
+}
 function fmtDate(s){const d=new Date(s+"T12:00:00");
   return d.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long"});}
 function memberName(id){const m=S.members.find(x=>x.id===id);return m?((m.first+" "+(m.last||"")).trim()):"—";}
@@ -120,17 +132,29 @@ function renderLatest(){
       +(dl.volume_mcm!=null&&dl.fsc_mcm!=null?` · ${(+dl.volume_mcm).toFixed(2)}/${(+dl.fsc_mcm).toFixed(2)} Mm³`:"")
       +(dl.report_date?` · last updated ${esc(fmtDate(dl.report_date))}`:"")+(dl.manual?" · entered by hand":" · DWS, unaudited")+`</div>`;}
   const orderOnly=!!t.orderOnly;
+  const finishers=S.entries.filter(e=>e.trialId===t.id&&entryDone(e,t)&&entryTotal(e)!=null);
+  const pack=list=>list.map(e=>({e,total:entryTotal(e)})).sort(cmpET);
+  const groups=[];
   ["long","short"].forEach(course=>{
-    const grp=S.entries.filter(e=>e.trialId===t.id&&e.course===course&&entryDone(e,t))
-      .map(e=>({e,total:entryTotal(e)})).filter(g=>g.total!=null).sort(cmpET);
-    if(!grp.length)return;
-    const km=courseKm(t,course);
-    h+=`<div class="grp">${esc(courseName(t,course))}${orderOnly?"":(km!=null?" — "+Number(km).toFixed(1)+" km":" — distance TBC")}</div>`
+    const rows=pack(finishers.filter(e=>e.course===course&&!TTScore.outingOf(e)));
+    if(rows.length)groups.push({scored:true,course,title:courseName(t,course),rows});
+  });
+  const laps=pack(finishers.filter(e=>TTScore.outingOf(e)==="laps4"));
+  if(laps.length)groups.push({scored:false,title:"4 laps",note:"Paddle only. Not in the league.",rows:laps});
+  const unk={};
+  finishers.filter(e=>TTScore.outingOf(e)==="unknown").forEach(e=>{
+    const k=TTScore.distanceLabel(e); (unk[k]=unk[k]||[]).push(e);
+  });
+  Object.keys(unk).forEach(k=>groups.push({scored:false,title:k,note:"Distance not confirmed. Not in the league.",rows:pack(unk[k])}));
+  groups.forEach(g=>{
+    const km=orderOnly||!g.scored?null:courseKm(t,g.course);
+    h+=`<div class="grp">${esc(g.title)}${g.note?" — "+esc(g.note):""}${!g.scored||orderOnly?"":(km!=null?" — "+Number(km).toFixed(1)+" km":" — distance TBC")}</div>`
       +`<table><thead><tr><th class="pos">#</th><th>Crew</th>${orderOnly?"":'<th class="n">Time</th><th class="n">km/h</th>'}</tr></thead><tbody>`;
-    grp.forEach((g,i)=>{const sp=orderOnly?null:entrySpeed(g.e);
+    g.rows.forEach((row,i)=>{const sp=orderOnly||!g.scored?null:entrySpeed(row.e);
+      const marks=entryMarks(row.e);
       h+=`<tr class="p${i+1}"><td class="pos">${i+1}</td>
-        <td>${esc(crewName(g.e))}<span class="boat">${esc(g.e.boat||"")}</span></td>`
-        +(orderOnly?"":`<td class="n">${fmtClock(g.total)}</td><td class="n">${sp?sp.toFixed(1):"—"}</td>`)+`</tr>`;});
+        <td>${esc(crewName(row.e))}<span class="boat">${esc(row.e.boat||"")}</span>${marks?`<span class="mark">${esc(marks)}</span>`:""}</td>`
+        +(orderOnly?"":`<td class="n">${fmtSecs(row.total)}</td><td class="n">${sp?sp.toFixed(1):"—"}</td>`)+`</tr>`;});
     h+="</tbody></table>";
   });
   if(orderOnly)h+=`<div class="meta">Finishing order — clock not run, no times recorded.</div>`;
@@ -145,12 +169,12 @@ function renderStandings(){
   if(!SEASON||!seasons.includes(SEASON))SEASON=seasonFor(new Date());
   if(!seasons.includes(SEASON))SEASON=seasons[seasons.length-1];
   const rows=computeStandings(SEASON);
-  let h=`<h2>League standings</h2><div class="meta">Points are scored within each course group. Top nine get 10-9-8…2, everyone else 1. Beat your own season best: +3. Every 10 trials: +10.</div>
+  let h=`<h2>League standings</h2><div class="meta">Points are scored within each course group. Top nine get 10-9-8…2, everyone else 1. Beat your own season best: +3. Every 10 trials: +10. A run without the boat stays in the group and is marked. 4 laps and an unknown distance are not in this table.</div>
     <div class="tabs">${seasons.map(s=>`<button data-s="${esc(s)}" class="${s===SEASON?"on":""}">${esc(s)}</button>`).join("")}</div>`;
   if(!rows.length)h+='<div class="meta">No results in this league yet.</div>';
   else{
     h+=`<table><thead><tr><th class="pos">#</th><th>Paddler</th><th class="n">TTs</th><th class="n">Pts</th></tr></thead><tbody>`;
-    rows.forEach((r,i)=>{h+=`<tr class="p${i+1}"><td class="pos">${i+1}</td><td>${esc(r.name)}</td>
+    rows.forEach((r,i)=>{h+=`<tr class="p${i+1}"><td class="pos">${i+1}</td><td>${esc(r.name)}${r.without?`<span class="noboat">no boat ×${r.without}</span>`:""}</td>
       <td class="n">${r.count}</td><td class="n"><b>${r.pts}</b></td></tr>`;});
     h+="</tbody></table>";
   }
