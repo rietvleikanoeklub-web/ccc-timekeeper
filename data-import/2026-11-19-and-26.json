@@ -1,7 +1,7 @@
 {
   "format": "ccc-timekeeper-race-import",
   "mode": "merge-add",
-  "comment": "Hand-timed sheets for Thu 19 Nov 2026 and Thu 26 Nov 2026. Append trials and entries only. Do not post this file as the cloud document: it is not a full backup, and the review array must not be stored. Skip every review row whose status is not ok. As of 1 Dec 2026 neither date is in the cloud. 12 Nov 2026 is, and must be left as it is. Boat class is not on the sheets; see each review note. This file has names, member ids and times only. Timekeeper names are the duty roster (Lizeth on 19 Nov, Anya on 26 Nov), not a column on the sheet.",
+  "comment": "Hand-timed sheets for Thu 19 Nov 2026 and Thu 26 Nov 2026. Elton confirmed the remaining names on 8 Dec 2026. Append trials, entries, and the two new members only. Do not post this file as the cloud document. Every sheet row is matched. 4 laps and ?10 km stay out of the league. 12 Nov 2026 is already in the cloud and must be left as it is. Boat class is not on the sheets. John (Carene's dad) and Carene are new members; surnames are unknown. The 26 Nov John is the same new member, not John Cato, John Greeff, or Johnty Carr. This file has names, member ids and times only. Timekeeper names are the duty roster (Lizeth on 19 Nov, Anya on 26 Nov), not a column on the sheet.",
   "trials": [
     {
       "id": "import-2026-11-19",
@@ -49,6 +49,278 @@
     }
   ],
   "entries": [
+    {
+      "id": "import-20261119-01",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m122"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2475,
+      "done": true
+    },
+    {
+      "id": "import-20261119-02",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m27"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3126,
+      "done": true,
+      "runExit": 1396
+    },
+    {
+      "id": "import-20261119-03",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m82",
+        "m54"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3174,
+      "done": true,
+      "runExit": 1283
+    },
+    {
+      "id": "import-20261119-04",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m28",
+        "m105"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3180,
+      "done": true,
+      "runExit": 1545
+    },
+    {
+      "id": "import-20261119-05",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m65",
+        "m7"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3797,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1530
+    },
+    {
+      "id": "import-20261119-06",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m19",
+        "m76"
+      ],
+      "boat": "S2",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 1784,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-07",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m65",
+        "m112"
+      ],
+      "boat": "K2",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 1874,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-08",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m70"
+      ],
+      "boat": "K1",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2055,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-09",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m37",
+        "m12"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2031,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 850
+    },
+    {
+      "id": "import-20261119-10",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m30"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2045,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 905
+    },
+    {
+      "id": "import-20261119-11",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m4",
+        "m22"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2195,
+      "done": true,
+      "runExit": 835
+    },
+    {
+      "id": "import-20261119-12",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m31",
+        "m101"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2286,
+      "done": true,
+      "runExit": 911
+    },
+    {
+      "id": "import-20261119-13",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m72"
+      ],
+      "boat": "S1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2289,
+      "done": true
+    },
+    {
+      "id": "import-20261119-14",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m80"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2360,
+      "done": true,
+      "runExit": 963
+    },
+    {
+      "id": "import-20261119-15",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m11",
+        "m86"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2609,
+      "done": true,
+      "runExit": 1017
+    },
+    {
+      "id": "import-20261119-16",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "import-m-john-carene",
+        "import-m-carene"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2802,
+      "done": true,
+      "runExit": 1340
+    },
+    {
+      "id": "import-20261119-17",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m124"
+      ],
+      "boat": "K1",
+      "course": "unknown",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2999,
+      "done": true,
+      "outing": "unknown",
+      "distanceLabel": "?10 km",
+      "noSpeed": true,
+      "runExit": 1395
+    },
+    {
+      "id": "import-20261119-18",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m120"
+      ],
+      "boat": "K1",
+      "course": "unknown",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3000,
+      "done": true,
+      "outing": "unknown",
+      "distanceLabel": "?10 km",
+      "noSpeed": true,
+      "runExit": 1455
+    },
     {
       "id": "import-20261126-01",
       "trialId": "import-2026-11-26",
@@ -237,6 +509,21 @@
       "runExit": 1337
     },
     {
+      "id": "import-20261126-14",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m54"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2994,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1356
+    },
+    {
       "id": "import-20261126-15",
       "trialId": "import-2026-11-26",
       "memberIds": [
@@ -249,6 +536,21 @@
       "total": 3062,
       "done": true,
       "runExit": 1357
+    },
+    {
+      "id": "import-20261126-16",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "import-m-john-carene"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3830,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1892
     },
     {
       "id": "import-20261126-17",
@@ -278,848 +580,23 @@
       "total": 4101,
       "done": true,
       "runExit": 1832
-    },
-    {
-      "id": "import-20261119-02",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m27"
-      ],
-      "boat": "K1",
-      "course": "long",
-      "splits": [],
-      "lastTap": 0,
-      "total": 3126,
-      "done": true,
-      "runExit": 1396
-    },
-    {
-      "id": "import-20261119-04",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m28",
-        "m105"
-      ],
-      "boat": "K2",
-      "course": "long",
-      "splits": [],
-      "lastTap": 0,
-      "total": 3180,
-      "done": true,
-      "runExit": 1545
-    },
-    {
-      "id": "import-20261119-06",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m19",
-        "m76"
-      ],
-      "boat": "S2",
-      "course": "laps4",
-      "splits": [],
-      "lastTap": 0,
-      "total": 1784,
-      "done": true,
-      "outing": "laps4",
-      "noSpeed": true
-    },
-    {
-      "id": "import-20261119-08",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m70"
-      ],
-      "boat": "K1",
-      "course": "laps4",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2055,
-      "done": true,
-      "outing": "laps4",
-      "noSpeed": true
-    },
-    {
-      "id": "import-20261119-09",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m37",
-        "m12"
-      ],
-      "boat": "K2",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2031,
-      "done": true,
-      "runBoat": "without",
-      "runExit": 850
-    },
-    {
-      "id": "import-20261119-10",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m30"
-      ],
-      "boat": "K1",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2045,
-      "done": true,
-      "runBoat": "without",
-      "runExit": 905
-    },
-    {
-      "id": "import-20261119-11",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m4",
-        "m22"
-      ],
-      "boat": "K2",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2195,
-      "done": true,
-      "runExit": 835
-    },
-    {
-      "id": "import-20261119-12",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m31",
-        "m101"
-      ],
-      "boat": "K2",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2286,
-      "done": true,
-      "runExit": 911
-    },
-    {
-      "id": "import-20261119-13",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m72"
-      ],
-      "boat": "S1",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2289,
-      "done": true
-    },
-    {
-      "id": "import-20261119-14",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m80"
-      ],
-      "boat": "K1",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2360,
-      "done": true,
-      "runExit": 963
-    },
-    {
-      "id": "import-20261119-15",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m11",
-        "m86"
-      ],
-      "boat": "K2",
-      "course": "short",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2609,
-      "done": true,
-      "runExit": 1017
-    },
-    {
-      "id": "import-20261119-17",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m124"
-      ],
-      "boat": "K1",
-      "course": "unknown",
-      "splits": [],
-      "lastTap": 0,
-      "total": 2999,
-      "done": true,
-      "outing": "unknown",
-      "distanceLabel": "?10 km",
-      "noSpeed": true,
-      "runExit": 1395
-    },
-    {
-      "id": "import-20261119-18",
-      "trialId": "import-2026-11-19",
-      "memberIds": [
-        "m120"
-      ],
-      "boat": "K1",
-      "course": "unknown",
-      "splits": [],
-      "lastTap": 0,
-      "total": 3000,
-      "done": true,
-      "outing": "unknown",
-      "distanceLabel": "?10 km",
-      "noSpeed": true,
-      "runExit": 1455
     }
   ],
-  "review": [
+  "review": [],
+  "members": [
     {
-      "date": "2026-11-26",
-      "sheetOrder": 1,
-      "name": "Chris & Anatha",
-      "distance": "4 Laps",
-      "run": "no run (4 laps)",
-      "runner": "",
-      "runExit": "",
-      "finish": "30:36",
-      "memberIds": [
-        "m38",
-        "m112"
-      ],
-      "members": "Chris Greeff & Anatha Visser",
-      "status": "ok",
-      "boat": "S2",
-      "entryId": "import-20261126-01",
-      "note": "Anatha Visser’s alias is Johanna. This pair has six earlier S2 results together. Chris Visser has no results. Run exit cell was blank."
+      "id": "import-m-john-carene",
+      "first": "John (Carene's dad)",
+      "last": "",
+      "alias": "",
+      "boat": "K1"
     },
     {
-      "date": "2026-11-26",
-      "sheetOrder": 2,
-      "name": "Dan",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "14:53",
-      "finish": "34:17",
-      "memberIds": [
-        "m30"
-      ],
-      "members": "Dan Durham",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-02",
-      "note": "Only Dan on the list. Usual boat K1. Sheet does not say who ran or without-boat, so the run stays the default (with boat)."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 3,
-      "name": "Joseph",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "15:05",
-      "finish": "35:16",
-      "memberIds": [
-        "m117"
-      ],
-      "members": "Joseph Sejaphala",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-03",
-      "note": "Only Joseph on the list. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 4,
-      "name": "Ferdi & Anya",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "14:12",
-      "finish": "35:34",
-      "memberIds": [
-        "m4",
-        "m22"
-      ],
-      "members": "Ferdi Bezuidenhoudt & Anya De Beer",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261126-04",
-      "note": "Boat class is not on the sheet. Ferdi’s earlier boats are mostly surfskis; this pair has no earlier result, so the import uses K2. Elton should correct the class if they were on an S2."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 5,
-      "name": "Hertz & Hardus",
-      "distance": "Short - Hardus ran",
-      "run": "with boat",
-      "runner": "Hardus",
-      "runExit": "15:22",
-      "finish": "35:59",
-      "memberIds": [
-        "m31",
-        "m101"
-      ],
-      "members": "Hertz Eiselen & Hardus Theunissen",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261126-05",
-      "note": "Sheet names Hardus as the runner and does not say without-boat, so the run stays with boat. Boat class is not on the sheet; the import uses K2."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 6,
-      "name": "Erwin",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "15:23",
-      "finish": "37:00",
-      "memberIds": [
-        "m74"
-      ],
-      "members": "Erwin Niemand",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-06",
-      "note": "Only Erwin. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 7,
-      "name": "Angus",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "15:54",
-      "finish": "37:36",
-      "memberIds": [
-        "m68"
-      ],
-      "members": "Angus McLennan",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-07",
-      "note": "Only Angus. Recent solos are K1 (earlier in the year he also used an S1)."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 8,
-      "name": "Marius",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "15:40",
-      "finish": "37:51",
-      "memberIds": [
-        "m76"
-      ],
-      "members": "Marius Oosthuizen",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-08",
-      "note": "Solo, so K1. His doubles with Lionel are S2."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 9,
-      "name": "Albert",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "17:12",
-      "finish": "39:02",
-      "memberIds": [
-        "m72"
-      ],
-      "members": "Albert Mostert",
-      "status": "ok",
-      "boat": "S1",
-      "entryId": "import-20261126-09",
-      "note": "Only Albert. His recorded solos are S1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 10,
-      "name": "Joe",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "16:21",
-      "finish": "39:03",
-      "memberIds": [
-        "m80"
-      ],
-      "members": "Joe Pretorius",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-10",
-      "note": "Joe is Joe Pretorius, not Johan Pretorius. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 11,
-      "name": "Krycs",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "21:39",
-      "finish": "46:17",
-      "memberIds": [
-        "m57"
-      ],
-      "members": "Krzysztof Lapacz",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-11",
-      "note": "Sheet spelling Krycs. Alias on file is Kris / Kwaai Krzys. Only Krzysztof. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 12,
-      "name": "Pierre-Andre",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "21:41",
-      "finish": "47:39",
-      "memberIds": [
-        "m105"
-      ],
-      "members": "Pierre Andre Van Leeuwen",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-12",
-      "note": "Pierre-Andre is Pierre Andre Van Leeuwen, not Pierre Van der Merwe. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 13,
-      "name": "Lourens",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "22:17",
-      "finish": "48:20",
-      "memberIds": [
-        "m124"
-      ],
-      "members": "Lourens Olivier",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-13",
-      "note": "Only Lourens. Lauren Janse van Rensburg is a different member and was not used. Usual boat K1."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 14,
-      "name": "Dirk",
-      "distance": "Long - run without boat",
-      "run": "without boat",
-      "runner": "",
-      "runExit": "22:36",
-      "finish": "49:54",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "Three members: Dirk Labuschagne (m54, races, often K1 long), Dirk Kaalsen (m122, races, often with George Marx or Hardus), Dirk Fuchsloch (m35, no results). Not assigned."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 15,
-      "name": "Elton",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "22:37",
-      "finish": "51:02",
-      "memberIds": [
-        "m27"
-      ],
-      "members": "Elton Du Preez",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-15",
-      "note": "Only Elton. Usual solo boat K1. Sheet does not say without-boat."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 16,
-      "name": "John",
-      "distance": "Long - run without boat",
-      "run": "without boat",
-      "runner": "",
-      "runExit": "31:32",
-      "finish": "1:03:50",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "John Cato (m16) has three K1 results. John Greeff (m40) and Johnty Carr (m15) have none. Likely John Cato, but not assigned until Elton confirms. Finish 1:03:50 is 1 h 03 min 50 s."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 17,
-      "name": "Alet",
-      "distance": "Long - Alet ran with boat",
-      "run": "with boat",
-      "runner": "Alet",
-      "runExit": "30:34",
-      "finish": "1:08:20",
-      "memberIds": [
-        "m7"
-      ],
-      "members": "Alet Bosman",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-17",
-      "note": "Only Alet. Solo K1. Sheet says she ran with the boat, which is the default, and names her as the runner."
-    },
-    {
-      "date": "2026-11-26",
-      "sheetOrder": 18,
-      "name": "Wayne",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "30:32",
-      "finish": "1:08:21",
-      "memberIds": [
-        "m61"
-      ],
-      "members": "Wayne Lotter",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261126-18",
-      "note": "Only Wayne. His one earlier result was a K2 with Alet, so this solo K1 is inferred."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 1,
-      "name": "Dirk",
-      "distance": "Long",
-      "run": "run exit None",
-      "runner": "",
-      "runExit": "None",
-      "finish": "41:15",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "Same three Dirks as 26 Nov. Run exit cell is None, so this is not marked without-boat. 41:15 with no run exit is much faster than the other long times that night. Not assigned."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 2,
-      "name": "Elton",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "23:16",
-      "finish": "52:06",
-      "memberIds": [
-        "m27"
-      ],
-      "members": "Elton Du Preez",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-02",
-      "note": "Run exit was written mm:ss (23:16), read as 23 min 16 s. Usual solo K1."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 3,
-      "name": "Ronnie & Dirk",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "21:23",
-      "finish": "52:54",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "Ronnie is Ronnie Pronk (m82), alias Pronkie. Dirk is still one of m54, m122 or m35. The whole crew is held back until Dirk is named. Run exit 21:23 was written mm:ss."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 4,
-      "name": "Hercu & Pierre-Andre",
-      "distance": "Long",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "25:45",
-      "finish": "53:00",
-      "memberIds": [
-        "m28",
-        "m105"
-      ],
-      "members": "Hercu Du Preez & Pierre Andre Van Leeuwen",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261119-04",
-      "note": "Hercu is the only Hercu (the sheet’s Hercules). Pierre-Andre is Pierre Andre Van Leeuwen. No earlier result for this pair, so the boat is K2. Run exit 25:45:00 read as 25 min 45 s."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 5,
-      "name": "George & Alet",
-      "distance": "Long - run without boat",
-      "run": "without boat",
-      "runner": "",
-      "runExit": "25:30",
-      "finish": "63:17",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "Alet Bosman (m7) is clear. George is George Marx (m65, six results) or George Coetzee (m18, no results). Not assigned. Finish cell is 63:17:00, read as 63 min 17 s, not 1:03:17."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 6,
-      "name": "Lionel & Marius",
-      "distance": "4 Laps",
-      "run": "no run (4 laps)",
-      "runner": "",
-      "runExit": "None",
-      "finish": "29:44",
-      "memberIds": [
-        "m19",
-        "m76"
-      ],
-      "members": "Lionel Coetzee & Marius Oosthuizen",
-      "status": "ok",
-      "boat": "S2",
-      "entryId": "import-20261119-06",
-      "note": "This pair’s two earlier results are S2. Run exit None. Paddle only, not in the league."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 7,
-      "name": "George & Anatha",
-      "distance": "4 Laps",
-      "run": "no run (4 laps)",
-      "runner": "",
-      "runExit": "None",
-      "finish": "31:14",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "Anatha Visser (m112, alias Johanna) is clear. George is m65 or m18, so the crew is not assigned. Run exit None."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 8,
-      "name": "Elmarie",
-      "distance": "4 Laps",
-      "run": "no run (4 laps)",
-      "runner": "",
-      "runExit": "None",
-      "finish": "34:15",
-      "memberIds": [
-        "m70"
-      ],
-      "members": "Elmirie Meyer",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-08",
-      "note": "Sheet spells Elmarie. The only member is Elmirie Meyer, a regular K1. Run exit None. Paddle only."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 9,
-      "name": "Shane & Louise",
-      "distance": "Short - run without boat",
-      "run": "without boat",
-      "runner": "",
-      "runExit": "14:10",
-      "finish": "33:51",
-      "memberIds": [
-        "m37",
-        "m12"
-      ],
-      "members": "Shane Gouldie & Louise Breugem",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261119-09",
-      "note": "Both are on the list. No earlier result for this pair; Shane’s solos are K1, so the import uses K2. Run exit 14:10 was written mm:ss."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 10,
-      "name": "Dan",
-      "distance": "Short - run without boat",
-      "run": "without boat",
-      "runner": "",
-      "runExit": "15:05",
-      "finish": "34:05",
-      "memberIds": [
-        "m30"
-      ],
-      "members": "Dan Durham",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-10",
-      "note": "Run exit 15:05 was written mm:ss. Usual boat K1."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 11,
-      "name": "Ferdi & Anya",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "13:55",
-      "finish": "36:35",
-      "memberIds": [
-        "m4",
-        "m22"
-      ],
-      "members": "Ferdi Bezuidenhoudt & Anya De Beer",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261119-11",
-      "note": "Same pair and the same inferred K2 as 26 Nov. Run exit 13:55 was written mm:ss. Sheet does not say without-boat."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 12,
-      "name": "Hertz & Hardus",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "15:11",
-      "finish": "38:06",
-      "memberIds": [
-        "m31",
-        "m101"
-      ],
-      "members": "Hertz Eiselen & Hardus Theunissen",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261119-12",
-      "note": "Sheet does not name a runner this week, unlike 26 Nov. Run exit 15:11 was written mm:ss. Boat K2 is inferred."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 13,
-      "name": "Albert",
-      "distance": "Short",
-      "run": "run exit None",
-      "runner": "",
-      "runExit": "None",
-      "finish": "38:09",
-      "memberIds": [
-        "m72"
-      ],
-      "members": "Albert Mostert",
-      "status": "ok",
-      "boat": "S1",
-      "entryId": "import-20261119-13",
-      "note": "Run exit cell is None. Not marked without-boat, because the sheet did not say that. Usual boat S1."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 14,
-      "name": "Joe",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "16:03",
-      "finish": "39:20",
-      "memberIds": [
-        "m80"
-      ],
-      "members": "Joe Pretorius",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-14",
-      "note": "Run exit 16:03 was written mm:ss. Usual boat K1."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 15,
-      "name": "Astrid & Michelle",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "16:57",
-      "finish": "43:29",
-      "memberIds": [
-        "m11",
-        "m86"
-      ],
-      "members": "Astrid Bredenkamp & Michelle Reitsma",
-      "status": "ok",
-      "boat": "K2",
-      "entryId": "import-20261119-15",
-      "note": "Astrid Bredenkamp is the only Astrid. Michelle Reitsma is the only Michelle with a result, and she already has a K2 with Astrid. Michelle Labuschagne (m55) and Michelle Sutherland (m123) have no results. Run exit 16:57 was written mm:ss."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 16,
-      "name": "John & Carene",
-      "distance": "Short",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "22:20",
-      "finish": "46:42",
-      "memberIds": [],
-      "members": "UNMATCHED?",
-      "status": "UNMATCHED",
-      "boat": "",
-      "entryId": null,
-      "note": "No member named Carene, Karen, Karin or Carin. John is still John Cato (m16), John Greeff (m40) or Johnty Carr (m15). The crew is not assigned. Run exit 22:20 was written mm:ss."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 17,
-      "name": "Lourens",
-      "distance": "?10 km",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "23:15",
-      "finish": "49:59",
-      "memberIds": [
-        "m124"
-      ],
-      "members": "Lourens Olivier",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-17",
-      "note": "Unknown distance, kept out of the league. Run exit 23:15:00 read as 23 min 15 s. Usual boat K1."
-    },
-    {
-      "date": "2026-11-19",
-      "sheetOrder": 18,
-      "name": "Emma",
-      "distance": "?10 km",
-      "run": "with boat",
-      "runner": "",
-      "runExit": "24:15",
-      "finish": "50:00",
-      "memberIds": [
-        "m120"
-      ],
-      "members": "Emma Hatfield",
-      "status": "ok",
-      "boat": "K1",
-      "entryId": "import-20261119-18",
-      "note": "Only Emma. Unknown distance, kept out of the league. Run exit 24:15:00 read as 24 min 15 s. Her earlier solos are K1."
+      "id": "import-m-carene",
+      "first": "Carene",
+      "last": "",
+      "alias": "",
+      "boat": "K1"
     }
   ]
 }

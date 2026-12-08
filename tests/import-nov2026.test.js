@@ -20,15 +20,35 @@ imp.trials.forEach((t) => {
   assert.strictEqual(t.series.longKm, 9.3);
   assert.strictEqual(t.series.shortKm, 5.3);
 });
-assert.strictEqual(imp.entries.length, 29);
+assert.strictEqual(imp.entries.length, 36);
+assert.strictEqual(imp.entries.filter((e) => e.trialId === "import-2026-11-19").length, 18);
+assert.strictEqual(imp.entries.filter((e) => e.trialId === "import-2026-11-26").length, 18);
 assert.ok(imp.entries.every((e) => e.memberIds.length && e.done === true && e.total > 0));
-const badKey = JSON.stringify(imp.entries).match(/"phone"|"email"|"appPin"|"adminPin"/);
+const badKey = JSON.stringify(imp).match(/"phone"|"email"|"appPin"|"adminPin"/);
 assert.strictEqual(badKey, null);
-const unmatched = imp.review.filter((r) => r.status !== "ok");
-assert.strictEqual(unmatched.length, 7);
-assert.ok(unmatched.every((r) => r.members === "UNMATCHED?" && r.entryId == null && r.memberIds.length === 0));
-const matchedIds = new Set(imp.entries.map((e) => e.id));
-assert.ok(imp.review.filter((r) => r.status === "ok").every((r) => matchedIds.has(r.entryId)));
+assert.deepStrictEqual(imp.review, []);
+assert.deepStrictEqual(imp.members.map((m) => m.id + " " + m.first), [
+  "import-m-john-carene John (Carene's dad)",
+  "import-m-carene Carene"
+]);
+const byEntry = {};
+imp.entries.forEach((e) => { byEntry[e.id] = e; });
+assert.deepStrictEqual(byEntry["import-20261119-01"].memberIds, ["m122"]);
+assert.strictEqual(byEntry["import-20261119-01"].total, 41 * 60 + 15);
+assert.strictEqual(byEntry["import-20261119-01"].runBoat, undefined);
+assert.deepStrictEqual(byEntry["import-20261119-03"].memberIds, ["m82", "m54"]);
+assert.deepStrictEqual(byEntry["import-20261119-05"].memberIds, ["m65", "m7"]);
+assert.strictEqual(byEntry["import-20261119-05"].runBoat, "without");
+assert.strictEqual(byEntry["import-20261119-05"].total, 63 * 60 + 17);
+assert.deepStrictEqual(byEntry["import-20261119-07"].memberIds, ["m65", "m112"]);
+assert.strictEqual(byEntry["import-20261119-07"].outing, "laps4");
+assert.deepStrictEqual(byEntry["import-20261119-16"].memberIds, ["import-m-john-carene", "import-m-carene"]);
+assert.strictEqual(byEntry["import-20261119-16"].course, "short");
+assert.deepStrictEqual(byEntry["import-20261126-14"].memberIds, ["m54"]);
+assert.strictEqual(byEntry["import-20261126-14"].runBoat, "without");
+assert.deepStrictEqual(byEntry["import-20261126-16"].memberIds, ["import-m-john-carene"]);
+assert.strictEqual(byEntry["import-20261126-16"].runBoat, "without");
+assert.strictEqual(byEntry["import-20261126-16"].total, 1 * 3600 + 3 * 60 + 50);
 
 const nights = imp.trials.map((t) => Object.assign({ buoyShort: false }, t));
 const rows = Score.scoreLeague(nights, imp.entries, "Triple S");
@@ -39,6 +59,23 @@ rows.forEach((r) => { by[r.id] = r; });
 // Marius also did a real short course. Lourens also did a real long course. Those count once.
 assert.strictEqual(by.m76.count, 1);
 assert.strictEqual(by.m124.count, 1);
+// Elton's confirmed names. George Marx's 4-lap boat with Anatha does not score.
+assert.strictEqual(by.m122.count, 1);
+assert.strictEqual(by.m122.without, 0);
+assert.strictEqual(by.m54.count, 2);
+assert.strictEqual(by.m54.without, 1);
+assert.strictEqual(by.m82.count, 1);
+assert.strictEqual(by.m65.count, 1);
+assert.strictEqual(by.m65.without, 1);
+assert.strictEqual(by.m7.count, 2);
+assert.strictEqual(by.m7.without, 1);
+assert.strictEqual(by["import-m-john-carene"].count, 2);
+assert.strictEqual(by["import-m-john-carene"].without, 1);
+assert.strictEqual(by["import-m-carene"].count, 1);
+assert.strictEqual(by["import-m-carene"].without, 0);
+imp.entries.filter((e) => e.outing === "laps4" || e.outing === "unknown").forEach((e) => {
+  assert.strictEqual(Score.countsInCourse(e), false, e.id);
+});
 // Dan ran without the boat on the 19th and with it on the 26th. Both nights score, one mark.
 const dan = rows.find((r) => r.id === "m30");
 assert.ok(dan);
@@ -49,4 +86,4 @@ const hardus = rows.find((r) => r.id === "m101");
 assert.strictEqual(hardus.without, 0);
 assert.strictEqual(hardus.count, 2);
 
-console.log("nov 2026 import ok (" + imp.entries.length + " entries, " + unmatched.length + " held for review)");
+console.log("nov 2026 import ok (" + imp.entries.length + " entries, review empty)");
