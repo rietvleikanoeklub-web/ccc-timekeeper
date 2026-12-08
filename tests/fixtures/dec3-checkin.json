@@ -1,0 +1,52 @@
+{
+  "trial": {
+    "id": "t1796300816147",
+    "date": "2026-12-03",
+    "season": "Triple S",
+    "start": "17:15",
+    "timekeeper": "Monique Van Niekerk",
+    "buoyShort": false,
+    "startedAt": null,
+    "lapsLong": 3,
+    "longShortLaps": 0,
+    "lapsShort": 3,
+    "series": {
+      "id": "2026-27",
+      "kind": "standard",
+      "k1Year": 2027,
+      "distanceTbc": false,
+      "longKm": 9.3,
+      "shortKm": 5.3,
+      "longLabel": "Triple S",
+      "shortLabel": "Splash & Dash"
+    }
+  },
+  "entries": [
+    {"id": "emx7o3miv0", "trialId": "t1796300816147", "memberIds": ["m57"], "boat": "K1", "course": "short", "splits": [623.2, 1285, 2719.4], "lastTap": 1796313660896},
+    {"id": "emx7o3miv1", "trialId": "t1796300816147", "memberIds": ["m84"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv2", "trialId": "t1796300816147", "memberIds": ["m33"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv3", "trialId": "t1796300816147", "memberIds": ["m127"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv4", "trialId": "t1796300816147", "memberIds": ["m30"], "boat": "K1", "course": "short", "splits": [2088.2, 2104.5, 2106.5], "lastTap": 1796313048031},
+    {"id": "emx7o3miv5", "trialId": "t1796300816147", "memberIds": ["m105"], "boat": "K1", "course": "short", "splits": [2088.8, 2867.9, 2880.8], "lastTap": 1796313822315},
+    {"id": "emx7o3miv7", "trialId": "t1796300816147", "memberIds": ["m99"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv8", "trialId": "t1796300816147", "memberIds": ["m27"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv9", "trialId": "t1796300816147", "memberIds": ["m108"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miv10", "trialId": "t1796300816147", "memberIds": ["m76"], "boat": "S1", "course": "short", "splits": [484.2, 939.3, 2271.7], "lastTap": 1796566003689},
+    {"id": "emx7o3miv11", "trialId": "t1796300816147", "memberIds": ["m65"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw12", "trialId": "t1796300816147", "memberIds": ["m70"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw13", "trialId": "t1796300816147", "memberIds": ["m80"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw14", "trialId": "t1796300816147", "memberIds": ["m74"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw16", "trialId": "t1796300816147", "memberIds": ["m101"], "boat": "K1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw17", "trialId": "t1796300816147", "memberIds": ["m11"], "boat": "K1", "course": "short", "splits": [1115.8, 2121.6, 2483.7], "lastTap": 1796313425197},
+    {"id": "emx7o3miw18", "trialId": "t1796300816147", "memberIds": ["m72"], "boat": "S1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7o3miw19", "trialId": "t1796300816147", "memberIds": ["m112"], "boat": "S1", "course": "short", "splits": [], "lastTap": 0},
+    {"id": "emx7oa7ls", "trialId": "t1796300816147", "memberIds": ["m82"], "boat": "S1", "course": "short", "splits": [678.9, 2813.8, 2884], "lastTap": 1796313825501},
+    {"id": "emx7oauqa", "trialId": "t1796300816147", "memberIds": ["m8"], "boat": "S1", "course": "short", "splits": [662.8, 1373.1, 2948.6], "lastTap": 1796313890080},
+    {"id": "emx7oe78g", "trialId": "t1796300816147", "memberIds": ["m61", "m7"], "boat": "K2", "course": "long", "splits": [748.2, 1503.9, 3481.5], "lastTap": 1796314422945},
+    {"id": "emx7ofaaf", "trialId": "t1796300816147", "memberIds": ["m68"], "boat": "K1", "course": "short", "splits": [459.8, 936.3, 2258.7], "lastTap": 1796313200159},
+    {"id": "emx7oixmv", "trialId": "t1796300816147", "memberIds": ["m19", "m4", "m122"], "boat": "S3", "course": "short", "splits": [653.3, 2780.3, 2885.1], "lastTap": 1796313826552},
+    {"id": "emx7oktmh", "trialId": "t1796300816147", "memberIds": ["m16"], "boat": "K1", "course": "short", "splits": [517.7, 1037.6, 2718.8], "lastTap": 1796313660280},
+    {"id": "emx7olpeh", "trialId": "t1796300816147", "memberIds": ["gmx7olpegjo5"], "boat": "K1", "course": "short", "splits": [501.7, 1025.8, 2499.9], "lastTap": 1796313441371},
+    {"id": "emx7on64q", "trialId": "t1796300816147", "memberIds": ["m37", "m12"], "boat": "K2", "course": "short", "splits": [704, 882.2, 2297.9], "lastTap": 1796313239384}
+  ]
+}
