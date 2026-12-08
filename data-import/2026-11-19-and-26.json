@@ -1,0 +1,891 @@
+{
+  "format": "ccc-timekeeper-race-import",
+  "mode": "merge-add",
+  "comment": "Hand-timed sheets for Thu 19 Nov 2026, Thu 26 Nov 2026 and Thu 3 Dec 2026. Elton confirmed the November names on 8 Dec 2026. Append trials and matched entries, and the two new members, only when that date is not already in the backup. Do not post this file as the cloud document. 3 Dec short rows have no run leg. Long rows are run with boat. Aet on the 3 Dec sheet is Alet Bosman. Sam, John, Melanie, and the Dirk in the S3 are still in review and are not entries. 4 laps and ?10 km stay out of the league. 12 Nov 2026, and a 3 Dec race that is already in the backup, must be left as they are. John (Carene's dad) and Carene are new members from November. Surnames unknown. This file has names, member ids and times only.",
+  "trials": [
+    {
+      "id": "import-2026-11-19",
+      "date": "2026-11-19",
+      "season": "Triple S",
+      "start": "17:15",
+      "timekeeper": "Lizeth Van der Westhuizen",
+      "buoyShort": false,
+      "startedAt": null,
+      "lapsLong": 3,
+      "longShortLaps": 0,
+      "lapsShort": 3,
+      "series": {
+        "id": "2026-27",
+        "kind": "standard",
+        "k1Year": 2027,
+        "distanceTbc": false,
+        "longKm": 9.3,
+        "shortKm": 5.3,
+        "longLabel": "Triple S",
+        "shortLabel": "Splash & Dash"
+      }
+    },
+    {
+      "id": "import-2026-11-26",
+      "date": "2026-11-26",
+      "season": "Triple S",
+      "start": "17:15",
+      "timekeeper": "Anya De Beer",
+      "buoyShort": false,
+      "startedAt": null,
+      "lapsLong": 3,
+      "longShortLaps": 0,
+      "lapsShort": 3,
+      "series": {
+        "id": "2026-27",
+        "kind": "standard",
+        "k1Year": 2027,
+        "distanceTbc": false,
+        "longKm": 9.3,
+        "shortKm": 5.3,
+        "longLabel": "Triple S",
+        "shortLabel": "Splash & Dash"
+      }
+    },
+    {
+      "id": "import-2026-12-03",
+      "date": "2026-12-03",
+      "season": "Triple S",
+      "start": "17:15",
+      "timekeeper": "",
+      "buoyShort": false,
+      "startedAt": null,
+      "lapsLong": 3,
+      "longShortLaps": 0,
+      "lapsShort": 3,
+      "series": {
+        "id": "2026-27",
+        "kind": "standard",
+        "k1Year": 2027,
+        "distanceTbc": false,
+        "longKm": 9.3,
+        "shortKm": 5.3,
+        "longLabel": "Triple S",
+        "shortLabel": "Splash & Dash"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "import-20261119-01",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m122"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2475,
+      "done": true
+    },
+    {
+      "id": "import-20261119-02",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m27"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3126,
+      "done": true,
+      "runExit": 1396
+    },
+    {
+      "id": "import-20261119-03",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m82",
+        "m54"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3174,
+      "done": true,
+      "runExit": 1283
+    },
+    {
+      "id": "import-20261119-04",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m28",
+        "m105"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3180,
+      "done": true,
+      "runExit": 1545
+    },
+    {
+      "id": "import-20261119-05",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m65",
+        "m7"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3797,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1530
+    },
+    {
+      "id": "import-20261119-06",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m19",
+        "m76"
+      ],
+      "boat": "S2",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 1784,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-07",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m65",
+        "m112"
+      ],
+      "boat": "K2",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 1874,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-08",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m70"
+      ],
+      "boat": "K1",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2055,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261119-09",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m37",
+        "m12"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2031,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 850
+    },
+    {
+      "id": "import-20261119-10",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m30"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2045,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 905
+    },
+    {
+      "id": "import-20261119-11",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m4",
+        "m22"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2195,
+      "done": true,
+      "runExit": 835
+    },
+    {
+      "id": "import-20261119-12",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m31",
+        "m101"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2286,
+      "done": true,
+      "runExit": 911
+    },
+    {
+      "id": "import-20261119-13",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m72"
+      ],
+      "boat": "S1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2289,
+      "done": true
+    },
+    {
+      "id": "import-20261119-14",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m80"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2360,
+      "done": true,
+      "runExit": 963
+    },
+    {
+      "id": "import-20261119-15",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m11",
+        "m86"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2609,
+      "done": true,
+      "runExit": 1017
+    },
+    {
+      "id": "import-20261119-16",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "import-m-john-carene",
+        "import-m-carene"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2802,
+      "done": true,
+      "runExit": 1340
+    },
+    {
+      "id": "import-20261119-17",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m124"
+      ],
+      "boat": "K1",
+      "course": "unknown",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2999,
+      "done": true,
+      "outing": "unknown",
+      "distanceLabel": "?10 km",
+      "noSpeed": true,
+      "runExit": 1395
+    },
+    {
+      "id": "import-20261119-18",
+      "trialId": "import-2026-11-19",
+      "memberIds": [
+        "m120"
+      ],
+      "boat": "K1",
+      "course": "unknown",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3000,
+      "done": true,
+      "outing": "unknown",
+      "distanceLabel": "?10 km",
+      "noSpeed": true,
+      "runExit": 1455
+    },
+    {
+      "id": "import-20261126-01",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m38",
+        "m112"
+      ],
+      "boat": "S2",
+      "course": "laps4",
+      "splits": [],
+      "lastTap": 0,
+      "total": 1836,
+      "done": true,
+      "outing": "laps4",
+      "noSpeed": true
+    },
+    {
+      "id": "import-20261126-02",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m30"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2057,
+      "done": true,
+      "runExit": 893
+    },
+    {
+      "id": "import-20261126-03",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m117"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2116,
+      "done": true,
+      "runExit": 905
+    },
+    {
+      "id": "import-20261126-04",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m4",
+        "m22"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2134,
+      "done": true,
+      "runExit": 852
+    },
+    {
+      "id": "import-20261126-05",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m31",
+        "m101"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2159,
+      "done": true,
+      "runExit": 922,
+      "runnerId": "m101"
+    },
+    {
+      "id": "import-20261126-06",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m74"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2220,
+      "done": true,
+      "runExit": 923
+    },
+    {
+      "id": "import-20261126-07",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m68"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2256,
+      "done": true,
+      "runExit": 954
+    },
+    {
+      "id": "import-20261126-08",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m76"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2271,
+      "done": true,
+      "runExit": 940
+    },
+    {
+      "id": "import-20261126-09",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m72"
+      ],
+      "boat": "S1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2342,
+      "done": true,
+      "runExit": 1032
+    },
+    {
+      "id": "import-20261126-10",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m80"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2343,
+      "done": true,
+      "runExit": 981
+    },
+    {
+      "id": "import-20261126-11",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m57"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2777,
+      "done": true,
+      "runExit": 1299
+    },
+    {
+      "id": "import-20261126-12",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m105"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2859,
+      "done": true,
+      "runExit": 1301
+    },
+    {
+      "id": "import-20261126-13",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m124"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2900,
+      "done": true,
+      "runExit": 1337
+    },
+    {
+      "id": "import-20261126-14",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m54"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2994,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1356
+    },
+    {
+      "id": "import-20261126-15",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m27"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3062,
+      "done": true,
+      "runExit": 1357
+    },
+    {
+      "id": "import-20261126-16",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "import-m-john-carene"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3830,
+      "done": true,
+      "runBoat": "without",
+      "runExit": 1892
+    },
+    {
+      "id": "import-20261126-17",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m7"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 4100,
+      "done": true,
+      "runExit": 1834,
+      "runnerId": "m7"
+    },
+    {
+      "id": "import-20261126-18",
+      "trialId": "import-2026-11-26",
+      "memberIds": [
+        "m61"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 4101,
+      "done": true,
+      "runExit": 1832
+    },
+    {
+      "id": "import-20261203-01",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m30"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2066,
+      "done": true,
+      "runExit": 890
+    },
+    {
+      "id": "import-20261203-02",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m37",
+        "m12"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2084,
+      "done": true,
+      "runExit": 891
+    },
+    {
+      "id": "import-20261203-03",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m68"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2258,
+      "done": true
+    },
+    {
+      "id": "import-20261203-04",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m31",
+        "m101"
+      ],
+      "boat": "K2",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2267,
+      "done": true,
+      "runExit": 915
+    },
+    {
+      "id": "import-20261203-05",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m76"
+      ],
+      "boat": "S1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2271,
+      "done": true
+    },
+    {
+      "id": "import-20261203-06",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m11"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2485,
+      "done": true,
+      "runExit": 1030
+    },
+    {
+      "id": "import-20261203-09",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m57"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2740,
+      "done": true,
+      "runExit": 1281
+    },
+    {
+      "id": "import-20261203-11",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m82"
+      ],
+      "boat": "K1",
+      "course": "short",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2770,
+      "done": true
+    },
+    {
+      "id": "import-20261203-12",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m124"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2841,
+      "done": true,
+      "runExit": 1281
+    },
+    {
+      "id": "import-20261203-13",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m105"
+      ],
+      "boat": "K1",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 2843,
+      "done": true,
+      "runExit": 1266
+    },
+    {
+      "id": "import-20261203-15",
+      "trialId": "import-2026-12-03",
+      "memberIds": [
+        "m7",
+        "m61"
+      ],
+      "boat": "K2",
+      "course": "long",
+      "splits": [],
+      "lastTap": 0,
+      "total": 3491,
+      "done": true,
+      "runExit": 1502
+    }
+  ],
+  "review": [
+    {
+      "date": "2026-12-03",
+      "sheetOrder": 7,
+      "name": "Sam",
+      "distance": "Short",
+      "boat": "K1",
+      "run": "short, no run leg",
+      "runExit": "17:05",
+      "finish": "41:38",
+      "memberIds": [],
+      "status": "UNMATCHED",
+      "entryId": null,
+      "candidates": [
+        {
+          "id": "m66",
+          "name": "Sam Matt"
+        },
+        {
+          "id": "gmx7olpegjo5",
+          "name": "Sam Cato"
+        }
+      ],
+      "note": "Two members. Not assigned. The open 3 Dec check-in already has Sam Cato on a K1 short."
+    },
+    {
+      "date": "2026-12-03",
+      "sheetOrder": 8,
+      "name": "John",
+      "distance": "Short",
+      "boat": "K1",
+      "run": "short, no run leg",
+      "runExit": "17:17",
+      "finish": "45:25",
+      "memberIds": [],
+      "status": "UNMATCHED",
+      "entryId": null,
+      "candidates": [
+        {
+          "id": "m16",
+          "name": "John Cato"
+        },
+        {
+          "id": "m40",
+          "name": "John Greeff"
+        },
+        {
+          "id": "m15",
+          "name": "Johnty Carr"
+        },
+        {
+          "id": "import-m-john-carene",
+          "name": "John (Carene's dad)"
+        }
+      ],
+      "note": "John (Carene's dad) is not the only candidate. The open 3 Dec check-in already has John Cato on a K1 short. John Greeff and Johnty Carr are members with no results on that check-in."
+    },
+    {
+      "date": "2026-12-03",
+      "sheetOrder": 10,
+      "name": "Lionel & Ferdi & Dirk",
+      "distance": "Short",
+      "boat": "S3",
+      "run": "short, no run leg",
+      "runExit": "21:06",
+      "finish": "46:04",
+      "memberIds": [],
+      "status": "UNMATCHED",
+      "entryId": null,
+      "candidates": [
+        {
+          "id": "m19",
+          "name": "Lionel Coetzee"
+        },
+        {
+          "id": "m4",
+          "name": "Ferdi Bezuidenhoudt"
+        },
+        {
+          "id": "m54",
+          "name": "Dirk Labuschagne"
+        },
+        {
+          "id": "m122",
+          "name": "Dirk Kaalsen"
+        },
+        {
+          "id": "m35",
+          "name": "Dirk Fuchsloch"
+        }
+      ],
+      "note": "Lionel and Ferdi are clear. Dirk is not. The whole crew stays out until Dirk is named. The open 3 Dec check-in has this S3 as Lionel Coetzee, Ferdi Bezuidenhoudt and Dirk Kaalsen."
+    },
+    {
+      "date": "2026-12-03",
+      "sheetOrder": 14,
+      "name": "Melanie",
+      "distance": "Short",
+      "boat": "S1",
+      "run": "short, no run leg",
+      "runExit": "",
+      "finish": "49:10",
+      "memberIds": [],
+      "status": "UNMATCHED",
+      "entryId": null,
+      "candidates": [
+        {
+          "id": "m8",
+          "name": "Melanie Botes"
+        }
+      ],
+      "note": "Melanie Botes is the only Melanie on the member list. Not assigned, because this pass does not guess. The open 3 Dec check-in has her on an S1 short. Run exit cell was blank."
+    }
+  ],
+  "members": [
+    {
+      "id": "import-m-john-carene",
+      "first": "John (Carene's dad)",
+      "last": "",
+      "alias": "",
+      "boat": "K1"
+    },
+    {
+      "id": "import-m-carene",
+      "first": "Carene",
+      "last": "",
+      "alias": "",
+      "boat": "K1"
+    }
+  ]
+}
